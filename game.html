@@ -1,0 +1,37 @@
+            // Draw enemy
+            ctx.fillStyle = enemy.color;
+            ctx.fillRect(enemy.x, enemy.y, enemy.size, enemy.size);
+
+            // Move enemy
+            enemy.x += enemy.dx;
+            enemy.y += enemy.dy;
+
+            // Bounce enemy
+            if(enemy.x < 0 || enemy.x > canvas.width - enemy.size) enemy.dx *= -1;
+            if(enemy.y < 0 || enemy.y > canvas.height - enemy.size) enemy.dy *= -1;
+
+            // Check collisions
+            if(player.x < treasure.x + treasure.size &&
+               player.x + player.size > treasure.x &&
+               player.y < treasure.y + treasure.size &&
+               player.y + player.size > treasure.y) {
+                alert("You collected the treasure! 🎉");
+                treasure.x = Math.random() * (canvas.width - treasure.size);
+                treasure.y = Math.random() * (canvas.height - treasure.size);
+            }
+
+            if(player.x < enemy.x + enemy.size &&
+               player.x + player.size > enemy.x &&
+               player.y < enemy.y + enemy.size &&
+               player.y + player.size > enemy.y) {
+                alert("You were caught by the enemy! 💀");
+                player.x = 50; player.y = 50;
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>
